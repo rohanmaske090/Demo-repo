@@ -21,3 +21,18 @@ jobs:
         run: |
           docker tag myfirstimage 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
           docker images
+
+      - name: configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-north-1
+      
+      - name: login to AWS ECR
+        run: |
+          aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
+
+      - name: push docker image to ECR
+        run: | 
+          docker push 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
