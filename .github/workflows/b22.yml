@@ -10,6 +10,10 @@ jobs:
       - name: git clone
         run : git clone https://github.com/rohanmaske090/Demo-repo.git
 
-      - name: docker version
-        run: docker --version
-    
+      - name: create docker image
+        run: |
+          cd Demo-repo
+          ls -la
+          docker build -t myfirstimage .
+          docker images
+          docker ps
