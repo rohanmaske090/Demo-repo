@@ -16,4 +16,8 @@ jobs:
           ls -la
           docker build -t myfirstimage .
           docker images
-          docker ps
+          
+      - name: tag docker image
+        run: |
+          docker tag myfirstimage 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
+          docker images
