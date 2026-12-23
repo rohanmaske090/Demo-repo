@@ -2,17 +2,12 @@ name: Myfirst Workflow
 on: workflow_dispatch
 
 jobs:
-  Addition:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Addition of two numbers
-        run: expr 5 + 10
-       
-      - name: Addition of two numbers
-        run: expr 15 + 20  
+      - name: git clone
+        run : git clone https://github.com/rohanmaske090/Demo-repo.git
 
-  Subtraction:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Subtraction of two numbers
-        run: expr 20 - 10
+      - name: verify the repo
+        run : ls -la
+    
