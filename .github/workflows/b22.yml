@@ -1,5 +1,7 @@
 name: Myfirst Workflow
-on: workflow_dispatch
+on: 
+  push:
+    branches: [ main ]
 
 jobs:
   build:
@@ -8,6 +10,6 @@ jobs:
       - name: git clone
         run : git clone https://github.com/rohanmaske090/Demo-repo.git
 
-      - name: verify the repo
-        run : ls -la
+      - name: docker version
+        run: docker --version
     
