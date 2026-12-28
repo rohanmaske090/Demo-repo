@@ -6,33 +6,48 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: git clone
-        run : git clone https://github.com/rohanmaske090/Demo-repo.git
+      - name: Print Hello
+        run: echo "Hello Github Actions"
+    
 
-      - name: create docker image
-        run: |
-          cd Demo-repo
-          ls -la
-          docker build -t myfirstimage .
-          docker images
+
+
+
+
+
+
+
+
+    
+    # steps:
+    #   - name: git clone
+    #     run : git clone https://github.com/rohanmaske090/Demo-repo.git
+
+    #   - name: create docker image
+    #     run: |
+    #       cd Demo-repo
+    #       ls -la
+    #       docker build -t myfirstimage .
+    #       docker images
           
-      - name: tag docker image
-        run: |
-          docker tag myfirstimage 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
-          docker images
+    #   - name: tag docker image
+    #     run: |
+    #       docker tag myfirstimage 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
+    #       docker images
 
-      - name: configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-north-1
+    #   - name: configure AWS credentials
+    #     uses: aws-actions/configure-aws-credentials@v4
+    #     with:
+    #       aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    #       aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    #       aws-region: eu-north-1
       
-      - name: login to AWS ECR
-        run: |
-          aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
+    #   - name: login to AWS ECR
+    #     run: |
+    #       aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
 
-      - name: push docker image to ECR
-        run: | 
-          docker push 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
+    #   - name: push docker image to ECR
+    #     run: | 
+    #       docker push 402849265175.dkr.ecr.eu-north-1.amazonaws.com/task12
